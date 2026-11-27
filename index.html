@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNITY SACCO | Member Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">UNITY SACCO</div>
+    <nav>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('register')">Register</a>
+        <a href="#" onclick="showPage('login')">Login</a>
+        <a href="#" onclick="showPage('admin')">Admin</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+    <div class="hero">
+        <h1>Welcome to UNITY SACCO</h1>
+        <p>Saving Together, Growing Together.</p>
+        <button onclick="showPage('register')">
+            Become a Member
+        </button>
+        <button class="secondary"
+            onclick="showPage('login')">
+            Member Login
+        </button>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <h3>Easy Registration</h3>
+            <p>Register as a SACCO member easily.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Member Information</h3>
+            <p>Manage your personal information.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Financial Growth</h3>
+            <p>Work together towards financial success.</p>
+        </div>
+    </div>
+</section>
+
+<!-- REGISTRATION PAGE -->
+<section id="register" class="page">
+    <div class="form-card">
+        <h2>Member Registration</h2>
+        <p>Create your demonstration account.</p>
+
+        <form id="registerForm">
+            <input type="text" id="regName"
+                placeholder="Full Name" required>
+
+            <input type="email" id="regEmail"
+                placeholder="Email Address" required>
+
+            <input type="password" id="regPassword"
+                placeholder="Create Password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already a member?
+            <a href="#" onclick="showPage('login')">Login here</a>
+        </p>
+    </div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="page">
+    <div class="form-card">
+        <h2>Member Login</h2>
+        <p>Access your SACCO account.</p>
+
+        <form id="loginForm">
+            <input type="email" id="loginEmail"
+                placeholder="Email Address" required>
+
+            <input type="password" id="loginPassword"
+                placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p id="loginMessage"></p>
+
+        <p>Not registered?
+            <a href="#" onclick="showPage('register')">
+                Register here
+            </a>
+        </p>
+    </div>
+</section>
+
+<!-- MEMBER DASHBOARD -->
+<section id="dashboard" class="page">
+    <div class="dashboard-card">
+        <h2>Member Dashboard</h2>
+        <h3 id="memberWelcome"></h3>
+
+        <div class="info-box">
+            <h3>Personal Information</h3>
+
+            <form id="profileForm">
+
+                <label>Full Name</label>
+                <input type="text" id="fullName" required>
+
+                <label>Phone Number</label>
+                <input type="tel" id="phone" required>
+
+                <label>Date of Birth</label>
+                <input type="date" id="dob">
+
+                <label>Gender</label>
+                <select id="gender" required>
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Marital Status</label>
+                <select id="marital" required>
+                    <option value="">Select Status</option>
+                    <option>Single</option>
+                    <option>Married</option>
+                    <option>Divorced</option>
+                    <option>Widowed</option>
+                </select>
+
+                <label>Address</label>
+                <input type="text" id="address">
+
+                <button type="submit">Save Information</button>
+            </form>
+
+            <p id="saveMessage"></p>
+        </div>
+
+        <button class="logout" onclick="logout()">
+            Logout
+        </button>
+    </div>
+</section>
+
+<!-- ADMIN PAGE -->
+<section id="admin" class="page">
+    <div class="dashboard-card">
+        <h2>Administrator Dashboard</h2>
+        <p>Demonstration member records</p>
+
+        <h3>Total Members: <span id="totalMembers">0</span></h3>
+
+        <div id="memberList"></div>
+
+        <button onclick="showPage('home')">Back Home</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 UNITY SACCO | Class Demonstration Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
